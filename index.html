@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy Games</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+      background: #0d0d0d;
+      color: #f2f2f2;
+    }
+
+    h1 {
+      color: #1e90ff;
+    }
+
+    input {
+      width: 70%;
+      padding: 12px;
+      font-size: 14px;
+      border: 2px solid #1e90ff;
+      border-radius: 25px;
+      outline: none;
+      background: #111;
+      color: white;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #00bfff;
+      box-shadow: 0 0 10px #1e90ff;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #00bfff;
+      box-shadow: 0 0 10px #1e90ff;
+    }
+
+    #output {
+      margin-top: 20px;
+      padding: 12px;
+      background: #111;
+      border-radius: 15px;
+      border: 1px solid #1e90ff;
+      width: 70%;
+      margin-left: auto;
+      margin-right: auto;
+      word-wrap: break-word;
+      font-size: 14px;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Copy Games</h1>
+  <p>Paste your game file below, then click "Copy Game!"</p>
+  
+  <input type="text" id="gameFile" placeholder="Enter game file here..."><br>
+  
+  <button onclick="copyGame()">Copy Game!</button>
+  
+  <div id="output"></div>
+  
+  <script>
+    function copyGame() {
+      const input = document.getElementById("gameFile").value;
+      if (input.trim() === "") {
+        document.getElementById("output").innerHTML = "⚠️ Please enter a game file!";
+        return;
+      }
+      navigator.clipboard.writeText(input).then(() => {
+        document.getElementById("output").innerHTML = "✅ Game file copied to clipboard!";
+      }).catch(() => {
+        document.getElementById("output").innerHTML = "❌ Copy failed. Try again.";
+      });
+    }
+  </script>
+</body>
+</html>
